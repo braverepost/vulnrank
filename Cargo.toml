@@ -1,0 +1,19 @@
+[package]
+name = "vulnrank"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rank CVEs by real-world exploitation (CISA KEV + EPSS), so you know what to fix first"
+license = "MIT"
+readme = "README.md"
+keywords = ["security", "cve", "vulnerability", "kev", "epss"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+dirs = "7.0.0"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", features = ["blocking"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
