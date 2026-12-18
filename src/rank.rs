@@ -71,10 +71,8 @@ pub fn rank(cves: &[String], kev: &KevMap, epss: &EpssMap) -> Vec<Ranked> {
         .map(|cve| {
             let kev_entry = kev.get(cve).cloned();
             let epss_score = epss.get(cve).cloned();
-            let priority = Priority::from_signals(
-                kev_entry.is_some(),
-                epss_score.as_ref().map(|s| s.epss),
-            );
+            let priority =
+                Priority::from_signals(kev_entry.is_some(), epss_score.as_ref().map(|s| s.epss));
             let reasons = reasons(kev_entry.as_ref(), epss_score.as_ref());
             Ranked {
                 cve: cve.clone(),
@@ -142,7 +140,10 @@ mod tests {
     fn thresholds() {
         assert_eq!(Priority::from_signals(true, None), Priority::Urgent);
         assert_eq!(Priority::from_signals(false, Some(0.10)), Priority::High);
-        assert_eq!(Priority::from_signals(false, Some(0.05)), Priority::Moderate);
+        assert_eq!(
+            Priority::from_signals(false, Some(0.05)),
+            Priority::Moderate
+        );
         assert_eq!(Priority::from_signals(false, Some(0.001)), Priority::Low);
         assert_eq!(Priority::from_signals(false, None), Priority::Low);
     }

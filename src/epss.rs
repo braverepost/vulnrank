@@ -80,7 +80,13 @@ pub fn load(client: &Client, cves: &[String], offline: bool, refresh: bool) -> R
                     fetched_any = true;
                     for cve in batch {
                         let score = scores.get(cve.as_str()).cloned();
-                        cache.insert((*cve).clone(), CacheEntry { score, fetched: now });
+                        cache.insert(
+                            (*cve).clone(),
+                            CacheEntry {
+                                score,
+                                fetched: now,
+                            },
+                        );
                     }
                 }
                 Err(err) => {
@@ -135,7 +141,10 @@ fn parse(body: &str) -> Result<EpssMap> {
         .map(|row| -> Result<(String, EpssScore)> {
             let score = EpssScore {
                 epss: row.epss.parse().context("bad EPSS score in response")?,
-                percentile: row.percentile.parse().context("bad EPSS percentile in response")?,
+                percentile: row
+                    .percentile
+                    .parse()
+                    .context("bad EPSS percentile in response")?,
                 date: row.date,
             };
             Ok((row.cve, score))

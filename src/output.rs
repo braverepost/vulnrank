@@ -35,11 +35,18 @@ pub fn print_table(ranked: &[Ranked], total: usize, color: bool, explain: bool) 
     let mut out = io::stdout().lock();
 
     if ranked.is_empty() {
-        writeln!(out, "No CVEs at or above that priority ({total} found in total).")?;
+        writeln!(
+            out,
+            "No CVEs at or above that priority ({total} found in total)."
+        )?;
         return Ok(());
     }
 
-    writeln!(out, "{:<10} {:<18} {:>7}  DETAILS", "PRIORITY", "CVE", "EPSS")?;
+    writeln!(
+        out,
+        "{:<10} {:<18} {:>7}  DETAILS",
+        "PRIORITY", "CVE", "EPSS"
+    )?;
     for r in ranked {
         // Pad before coloring, so the invisible color codes don't break the alignment.
         let label = format!("{:<10}", r.priority.label());
@@ -103,7 +110,10 @@ pub fn print_markdown(ranked: &[Ranked]) -> Result<()> {
     writeln!(out, "|---|---|---|---|---|")?;
     for r in ranked {
         let (kev_date, ransomware) = match &r.kev {
-            Some(k) => (k.date_added.as_str(), if k.ransomware() { "yes" } else { "" }),
+            Some(k) => (
+                k.date_added.as_str(),
+                if k.ransomware() { "yes" } else { "" },
+            ),
             None => ("", ""),
         };
         writeln!(

@@ -40,7 +40,8 @@ pub struct KevEntry {
 impl KevEntry {
     /// True if CISA says ransomware groups are known to use this CVE.
     pub fn ransomware(&self) -> bool {
-        self.known_ransomware_campaign_use.eq_ignore_ascii_case("known")
+        self.known_ransomware_campaign_use
+            .eq_ignore_ascii_case("known")
     }
 }
 
