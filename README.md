@@ -1,5 +1,9 @@
 # vulnrank
 
+[![CI](https://github.com/braverepost/vulnrank/actions/workflows/ci.yml/badge.svg)](https://github.com/braverepost/vulnrank/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Views](https://hits.sh/github.com/braverepost/vulnrank.svg?label=views&color=007ec6)
+
 > Your scanner found 400 CVEs. **vulnrank** tells you which ones to fix first.
 
 `vulnrank` reads any text (scanner output, a report, a list), finds every CVE ID in it, and ranks them by
